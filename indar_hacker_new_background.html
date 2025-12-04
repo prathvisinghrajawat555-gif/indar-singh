@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<title>Indar Hacker Profile</title>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: 'Courier New', monospace;
+  }
+
+  /* NEW – NEON WAVE ANIMATION */
+  .wave {
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, #00ffee44 0%, transparent 70%),
+                radial-gradient(circle, #0077ff33 0%, transparent 70%);
+    animation: moveWaves 9s infinite linear;
+    transform: rotate(30deg);
+    z-index: -3;
+  }
+
+  @keyframes moveWaves {
+    0%   { transform: translate(-20%, -20%) scale(1.2) rotate(0deg); }
+    50%  { transform: translate(10%, 10%) scale(1.3) rotate(180deg); }
+    100% { transform: translate(-20%, -20%) scale(1.2) rotate(360deg); }
+  }
+
+  /* MATRIX CANVAS */
+  canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: .75;
+  }
+
+  /* PROFILE CENTER */
+  .center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    animation: fade 1.5s ease-out;
+    color: #00ffee;
+  }
+
+  @keyframes fade {
+    0% { opacity:0; transform:translate(-50%,-50%) scale(1.2); }
+    100% { opacity:1; transform:translate(-50%,-50%) scale(1); }
+  }
+
+  .name {
+    font-size: 42px;
+    font-weight: bold;
+    text-shadow: 0 0 20px #00ffee;
+  }
+
+  .card {
+    margin-top: 18px;
+    padding: 16px;
+    width: 360px;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid #00ffee;
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 20px #00ffee;
+  }
+
+  .title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #00ffee;
+    margin-bottom: 6px;
+  }
+
+  .text {
+    color: #dbfff8;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="wave"></div>
+<canvas id="matrix"></canvas>
+
+<div class="center">
+  <div class="name">INDAR SINGH RAJAWAT</div>
+  <div style="opacity:.85;">Student • IIT Jodhpur</div>
+
+  <div class="card">
+    <div class="title">SKILLS</div>
+    <div class="text">
+      • Python <br>
+      • Machine Learning <br>
+      • Data Visualization
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="title">CONTACT</div>
+    <div class="text">
+      📧 Email: b24bs1166@iitj.ac.in <br>
+      📞 : +918306802149
+    </div>
+  </div>
+</div>
+
+<script>
+  /* MATRIX RAIN */
+  const canvas = document.getElementById("matrix");
+  const ctx = canvas.getContext("2d");
+
+  function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+  }
+  resize();
+
+  const chars = "01ABCDEF123456789@#$%&*";
+  const fontSize = 18;
+  const columns = Math.floor(canvas.width / fontSize);
+  const drops = Array(columns).fill(1);
+
+  function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ffee";
+    ctx.font = fontSize + "px monospace";
+
+    drops.forEach((y, i) => {
+      const text = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillText(text, i * fontSize, y * fontSize);
+
+      if (y * fontSize > canvas.height && Math.random() > 0.96)
+        drops[i] = 0;
+
+      drops[i]++;
+    });
+  }
+
+  setInterval(draw, 40);
+</script>
+
+</body>
+</html>
